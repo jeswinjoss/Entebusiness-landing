@@ -3,242 +3,536 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EnteBusiness | India's Growing B2B Marketplace</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>EnteBusiness | Kerala's' B2B Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0f172a', /* Deep Slate */
+                        secondary: '#2563eb', /* Royal Blue */
+                        accent: '#f59e0b', /* Amber */
+                        lightbg: '#f8fafc'
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --primary: #2563eb;
-            --secondary: #1e40af;
-            --accent: #f59e0b;
-            --text-dark: #1f2937;
-            --text-light: #6b7280;
-            --bg-gray: #f9fafb;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-gray);
-            color: var(--text-dark);
-            line-height: 1.6;
-        }
-
-        /* Navigation */
-        nav {
-            background: white;
-            padding: 1rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            margin-left: 20px;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .btn-seller {
-            background: var(--primary);
-            color: white !important;
-            padding: 10px 20px;
-            border-radius: 5px;
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-            color: white;
-            padding: 80px 5%;
-            text-align: center;
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-        }
-
-        .search-container {
-            max-width: 800px;
-            margin: 40px auto;
-            background: white;
-            padding: 10px;
-            border-radius: 50px;
-            display: flex;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .search-container input {
-            flex: 1;
-            border: none;
-            padding: 15px 25px;
-            font-size: 1.1rem;
-            border-radius: 50px 0 0 50px;
-            outline: none;
-        }
-
-        .search-container button {
-            background: var(--accent);
-            color: white;
-            border: none;
-            padding: 0 40px;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .search-container button:hover {
-            background: #d97706;
-        }
-
-        /* Categories */
-        .section-title {
-            text-align: center;
-            margin: 60px 0 40px;
-            font-size: 2rem;
-        }
-
-        .categories {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            padding: 0 5%;
-        }
-
-        .cat-card {
-            background: white;
-            padding: 30px;
-            text-align: center;
-            border-radius: 12px;
-            transition: 0.3s;
-            cursor: pointer;
-            border: 1px solid #eee;
-        }
-
-        .cat-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-            border-color: var(--primary);
-        }
-
-        .cat-card i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-
-        /* Trust Stats */
-        .stats {
-            background: white;
-            margin-top: 80px;
-            padding: 60px 5%;
-            display: flex;
-            justify-content: space-around;
-            text-align: center;
-        }
-
-        .stat-item h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 2rem; }
-            .search-container { flex-direction: column; border-radius: 15px; }
-            .search-container input { border-radius: 15px; }
-            .search-container button { padding: 15px; border-radius: 15px; margin-top: 10px; }
-            .stats { flex-direction: column; gap: 30px; }
-        }
+        /* Smooth scrolling & custom scrollbar for better UX */
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .nav-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+        .hero-gradient { background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; }
+        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     </style>
 </head>
-<body>
+<body class="bg-lightbg text-gray-800 flex flex-col min-h-screen">
 
-    <nav>
-        <div class="logo">EnteBusiness<span style="color:var(--accent)">.com</span></div>
-        <div class="nav-links">
-            <a href="#">Categories</a>
-            <a href="#">Help</a>
-            <a href="#" class="btn-seller">Sell on EnteBusiness</a>
+    <!-- Top Bar -->
+    <div class="bg-gray-100 text-xs text-gray-600 py-2 hidden md:block border-b border-gray-200">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex space-x-4">
+                <a href="supplier.html" class="hover:text-secondary transition">Supplier Central</a>
+                <a href="link.html" class="hover:text-secondary transition">Add on EnteBusiness</a>
+                <a href="link.html" class="hover:text-secondary transition">Help Center</a>
+            </div>
+            <div class="flex space-x-4 items-center">
+                <span class="flex items-center"><i class="fas fa-globe mr-1"></i> English / INR</span>
+                <a href="link.html" class="hover:text-secondary transition">Sign In</a>
+                <a href="link.html" class="text-secondary font-medium hover:underline">Join Free</a>
+            </div>
         </div>
-    </nav>
+    </div>
 
-    <header class="hero">
-        <h1>Find Suppliers & Manufacturers in India</h1>
-        <p>Connecting verified businesses across the nation, starting from our roots.</p>
-        
-        <div class="search-container">
-            <input type="text" placeholder="What are you looking for? (e.g. Construction, Electronics)">
-            <button>Search Now</button>
+    <!-- Main Navigation -->
+    <header id="main-header" class="bg-white sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 md:py-5">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 text-2xl focus:outline-none">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary tracking-tight">
+                        Ente<span class="text-secondary">Business</span>
+                    </a>
+                </div>
+
+                <!-- Search Bar (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <form class="flex w-full border-2 border-secondary rounded-full overflow-hidden bg-white">
+                        <select class="bg-gray-50 border-r border-gray-200 text-sm text-gray-700 px-4 py-2 focus:outline-none cursor-pointer">
+                            <option>Products</option>
+                            <option>Suppliers</option>
+                        </select>
+                        <input type="text" placeholder="What are you looking for?" class="flex-1 px-4 py-2 text-sm focus:outline-none">
+                        <button type="submit" onclick="window.location.href='link.html'; return false;" class="bg-secondary text-white px-8 py-2 font-medium hover:bg-blue-700 transition">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </form>
+                </div>
+
+                <!-- User Location Option -->
+                <div class="flex items-center">
+                    <button id="location-trigger" class="flex items-center gap-2 px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg hover:border-secondary transition-all group">
+                        <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-white transition">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <span class="block text-[10px] text-gray-400 font-bold uppercase tracking-wide">Location</span>
+                            <span class="block text-xs md:text-sm font-bold text-gray-800">Kerala <i class="fas fa-chevron-down ml-1 text-[8px] text-gray-400"></i></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Search Bar (Mobile) -->
+            <div class="mt-4 md:hidden">
+                <form class="flex w-full border-2 border-secondary rounded-lg overflow-hidden bg-white">
+                    <input type="text" placeholder="Search products or suppliers..." class="flex-1 px-3 py-2 text-sm focus:outline-none">
+                    <button type="submit" onclick="window.location.href='link.html'; return false;" class="bg-secondary text-white px-4 py-2">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
         </div>
+
+        <!-- Category Nav (Desktop) -->
+        <nav class="hidden md:block border-t border-gray-100 bg-white">
+            <div class="container mx-auto px-4">
+                <ul class="flex space-x-8 text-sm font-medium text-gray-700 py-3">
+                    <li class="relative group cursor-pointer">
+                        <span class="flex items-center hover:text-secondary"><i class="fas fa-list-ul mr-2"></i> All Categories</span>
+                        <!-- Dropdown -->
+                        <div class="absolute top-full left-0 bg-white shadow-xl border border-gray-100 w-64 mt-3 rounded-b-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <ul class="py-2">
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Machinery & Industrial</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Consumer Electronics</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Apparel & Accessories</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Home & Garden</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Beauty & Personal Care</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">Packaging & Printing</a></li>
+                                <li><a href="link.html" class="block px-4 py-2 hover:bg-gray-50 hover:text-secondary">View all Categories</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li><a href="link.html" class="hover:text-secondary">Nearby Local service</a></li>
+                    <li><a href="link.html" class="hover:text-secondary">Shops & Hubs</a></li>
+                    <li><a href="link.html" class="hover:text-secondary">Dealerships</a></li>
+                    <li><a href="link.html" class="hover:text-secondary">Trending</a></li>
+                </ul>
+            </div>
+        </nav>
     </header>
 
-    <section>
-        <h2 class="section-title">Explore Categories</h2>
-        <div class="categories">
-            <div class="cat-card">
-                <i class="fas fa-hard-hat"></i>
-                <h3>Construction</h3>
-                <p>1.2k+ Suppliers</p>
+    <!-- Mobile Sidebar Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 z-[100] hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white w-4/5 max-w-sm h-full shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+            <div class="p-5 bg-primary text-white flex justify-between items-center">
+                <div class="font-bold text-xl">Menu</div>
+                <button id="close-menu-btn" class="text-white focus:outline-none">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
             </div>
-            <div class="cat-card">
-                <i class="fas fa-laptop"></i>
-                <h3>Electronics</h3>
-                <p>800+ Suppliers</p>
+            <div class="overflow-y-auto flex-1 py-2">
+                <a href="index.html" class="block px-5 py-3 border-b border-gray-100 text-gray-700 font-medium"><i class="fas fa-home mr-3 text-gray-400"></i> Home</a>
+                <a href="link.html" class="block px-5 py-3 border-b border-gray-100 text-gray-700 font-medium"><i class="fas fa-location-dot mr-3 text-gray-400"></i> Change Location</a>
+                <a href="link.html" class="block px-5 py-3 border-b border-gray-100 text-gray-700 font-medium"><i class="fas fa-th-large mr-3 text-gray-400"></i> All Categories</a>
+                <a href="link.html" class="block px-5 py-3 border-b border-gray-100 text-gray-700 font-medium"><i class="fas fa-box-open mr-3 text-gray-400"></i> Ready to Ship</a>
+                <a href="link.html" class="block px-5 py-3 border-b border-gray-100 text-gray-700 font-medium"><i class="fas fa-shield-alt mr-3 text-gray-400"></i> Trade Assurance</a>
             </div>
-            <div class="cat-card">
-                <i class="fas fa-leaf"></i>
-                <h3>Agriculture</h3>
-                <p>500+ Suppliers</p>
+            <div class="p-5 border-t border-gray-100">
+                <button onclick="window.location.href='link.html'" class="w-full bg-secondary text-white py-2 rounded-lg font-medium mb-3">Sign In</button>
+                <button onclick="window.location.href='link.html'" class="w-full bg-white border border-secondary text-secondary py-2 rounded-lg font-medium">Join Free</button>
             </div>
-            <div class="cat-card">
-                <i class="fas fa-pills"></i>
-                <h3>Medical</h3>
-                <p>300+ Suppliers</p>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient py-16 md:py-24 text-center px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                Seek Quickly. <br class="hidden md:block">
+                <span class="text-accent">Trade Smartly.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                Join thousands of B2B buyers and suppliers on EnteBusiness. Find trusted partners, source quality products, and grow your enterprise.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="window.location.href='link.html'" class="w-full sm:w-auto px-8 py-3 bg-secondary text-white rounded-full font-semibold text-lg hover:bg-blue-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Start Exploring Now
+                </button>
+                <button onclick="window.location.href='supplier.html'" class="w-full sm:w-auto px-8 py-3 bg-white text-primary rounded-full font-semibold text-lg hover:bg-gray-100 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    Become a Supplier
+                </button>
+            </div>
+            
+            <div class="mt-12 flex justify-center gap-8 text-white opacity-80">
+                <div class="text-center">
+                    <div class="text-2xl font-bold">40+</div>
+                    <div class="text-sm">Categories</div>
+                </div>
+                <div class="text-center border-l border-gray-400 pl-8">
+                    <div class="text-2xl font-bold">100+</div>
+                    <div class="text-sm">Suppliers</div>
+                </div>
+                <div class="text-center border-l border-gray-400 pl-8">
+                    <div class="text-2xl font-bold">200+</div>
+                    <div class="text-sm">Locations</div>
+                </div>
             </div>
         </div>
     </section>
 
-    <section class="stats">
-        <div class="stat-item">
-            <h2>50,000+</h2>
-            <p>Verified Products</p>
-        </div>
-        <div class="stat-item">
-            <h2>12,000+</h2>
-            <p>Active Sellers</p>
-        </div>
-        <div class="stat-item">
-            <h2>100%</h2>
-            <p>Safe Trading</p>
+    <!-- Explore Categories -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Explore Categories</h2>
+                    <p class="text-gray-500 mt-2">Find millions of products from verified suppliers</p>
+                </div>
+                <a href="link.html" class="hidden md:block text-secondary font-medium hover:underline">View All Categories <i class="fas fa-arrow-right text-sm"></i></a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <!-- Category Card -->
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Machinery</h3>
+                </a>
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Electronics</h3>
+                </a>
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Apparel</h3>
+                </a>
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Agriculture</h3>
+                </a>
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Vehicles</h3>
+                </a>
+                <a href="link.html" class="group flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:shadow-lg hover:border-secondary transition-all bg-gray-50 hover:bg-white">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-secondary text-2xl shadow-sm group-hover:scale-110 transition-transform">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3 class="mt-4 text-sm font-semibold text-gray-800 text-center">Packaging</h3>
+                </a>
+            </div>
         </div>
     </section>
 
-    <footer style="text-align: center; padding: 40px; color: var(--text-light);">
-        <p>&copy; 2026 Alpher Technologies India LTD. All rights reserved.</p>
+    <!-- Just For You / Trending -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-8">Trending Wholesale Products</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Product Card 1 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Industrial Robot" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 left-2 bg-white text-xs font-bold px-2 py-1 rounded shadow text-gray-700">
+                            <i class="fas fa-check-circle text-green-500 mr-1"></i> Verified
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-gray-800 font-medium mb-1 line-clamp-2 hover:text-secondary cursor-pointer">6 Axis Industrial Robotic Arm High Precision Auto Assembly Robot</h3>
+                        <div class="text-xl font-bold text-gray-900 mb-1">$3,500.00 - $4,200.00</div>
+                        <div class="text-sm text-gray-500 mb-3">Global Logistics Available</div>
+                        <div class="flex items-center text-xs text-gray-500 border-t border-gray-100 pt-3">
+                            <img src="https://flagcdn.com/w20/cn.png" alt="CN" class="w-4 h-3 mr-2">
+                            <span class="truncate">Shenzhen Tech Machinery Co., Ltd.</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-white border border-secondary text-secondary py-1.5 rounded text-sm font-medium hover:bg-blue-50 transition">View Store</button>
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-secondary text-white py-1.5 rounded text-sm font-medium hover:bg-blue-700 transition">Get Quote</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Coffee Beans" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-gray-800 font-medium mb-1 line-clamp-2 hover:text-secondary cursor-pointer">Premium Bulk Organic Arabica Roasted Coffee Beans 50kg Bags</h3>
+                        <div class="text-xl font-bold text-gray-900 mb-1">$4.50 - $6.00 <span class="text-sm font-normal text-gray-500">/ kg</span></div>
+                        <div class="text-sm text-gray-500 mb-3">Direct Shipping from Origin</div>
+                        <div class="flex items-center text-xs text-gray-500 border-t border-gray-100 pt-3">
+                            <img src="https://flagcdn.com/w20/br.png" alt="BR" class="w-4 h-3 mr-2">
+                            <span class="truncate">Minas Gerais Agrocultural Export</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-white border border-secondary text-secondary py-1.5 rounded text-sm font-medium hover:bg-blue-50 transition">View Store</button>
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-secondary text-white py-1.5 rounded text-sm font-medium hover:bg-blue-700 transition">Get Quote</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563298723-dcfebaa392e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="LED Lights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-gray-800 font-medium mb-1 line-clamp-2 hover:text-secondary cursor-pointer">IP65 Waterproof 100W 200W Solar LED Street Light Outdoors</h3>
+                        <div class="text-xl font-bold text-gray-900 mb-1">$15.00 - $22.50</div>
+                        <div class="text-sm text-gray-500 mb-3">Available for Export</div>
+                        <div class="flex items-center text-xs text-gray-500 border-t border-gray-100 pt-3">
+                            <img src="https://flagcdn.com/w20/in.png" alt="IN" class="w-4 h-3 mr-2">
+                            <span class="truncate">Mumbai Bright Lighting Solutions</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-white border border-secondary text-secondary py-1.5 rounded text-sm font-medium hover:bg-blue-50 transition">View Store</button>
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-secondary text-white py-1.5 rounded text-sm font-medium hover:bg-blue-700 transition">Get Quote</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 4 -->
+                <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-xl transition-shadow group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621252179027-94459d278660?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Server Rack" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-2 left-2 bg-white text-xs font-bold px-2 py-1 rounded shadow text-gray-700">
+                            <i class="fas fa-check-circle text-green-500 mr-1"></i> Verified
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="text-gray-800 font-medium mb-1 line-clamp-2 hover:text-secondary cursor-pointer">Enterprise 42U Server Rack Cabinet Data Center Equipment</h3>
+                        <div class="text-xl font-bold text-gray-900 mb-1">$120.00 - $180.00</div>
+                        <div class="text-sm text-gray-500 mb-3">Global Shipping Ready</div>
+                        <div class="flex items-center text-xs text-gray-500 border-t border-gray-100 pt-3">
+                            <img src="https://flagcdn.com/w20/de.png" alt="DE" class="w-4 h-3 mr-2">
+                            <span class="truncate">Frankfurt Network Hardware GmbH</span>
+                        </div>
+                        <div class="mt-4 flex gap-2">
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-white border border-secondary text-secondary py-1.5 rounded text-sm font-medium hover:bg-blue-50 transition">View Store</button>
+                            <button onclick="window.location.href='link.html'" class="flex-1 bg-secondary text-white py-1.5 rounded text-sm font-medium hover:bg-blue-700 transition">Get Quote</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button onclick="window.location.href='link.html'" class="px-6 py-3 bg-white border border-gray-300 text-gray-700 rounded-lg font-medium hover:bg-gray-50 transition shadow-sm">
+                    View More Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="py-16 bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900">Why Choose EnteBusiness?</h2>
+                <p class="text-gray-500 mt-3">We make cross-border trade easier, safer, and more efficient.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shield-alt text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Trade Assurance</h3>
+                    <p class="text-gray-600">Protect your transactions from payment to delivery. Get full refunds if product quality or dispatch date varies from your agreement.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto bg-amber-50 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-check-double text-3xl text-accent"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Verified Suppliers</h3>
+                    <p class="text-gray-600">Source with confidence. Our suppliers undergo strict third-party verification to ensure authenticity and manufacturing capability.</p>
+                </div>
+                <div class="text-center p-6">
+                    <div class="w-20 h-20 mx-auto bg-green-50 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-shipping-fast text-3xl text-green-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Fast & Reliable Logistics</h3>
+                    <p class="text-gray-600">Track your shipments in real-time. We partner with global freight forwarders to provide transparent and competitive shipping rates.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-12 bg-primary">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between">
+            <div class="text-white mb-6 md:mb-0">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2">Ready to elevate your B2B sourcing?</h2>
+                <p class="text-gray-300">Get the app to find products, discover global suppliers, and track logistics based on your location.</p>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="window.location.href='link.html'" class="bg-white text-primary px-6 py-3 rounded-lg font-bold flex items-center hover:bg-gray-100 transition">
+                    <i class="fab fa-apple text-xl mr-2"></i> App Store
+                </button>
+                <button onclick="window.location.href='link.html'" class="bg-white text-primary px-6 py-3 rounded-lg font-bold flex items-center hover:bg-gray-100 transition">
+                    <i class="fab fa-google-play text-xl mr-2"></i> Google Play
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-1">
+                    <a href="index.html" class="text-2xl font-bold text-white tracking-tight mb-4 inline-block">
+                        Ente<span class="text-secondary">Business</span>
+                    </a>
+                    <p class="text-sm text-gray-400 mb-6">
+                        The leading global B2B marketplace. Connecting buyers and suppliers worldwide to make trade seamless.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">For Buyers</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="link.html" class="hover:text-white transition">Post Public Leads</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Request for Quotations</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Trade Assurance</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Find a Supplier Nearby</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">For Suppliers</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="supplier.html" class="hover:text-white transition">Add on EnteBusiness</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Membership Plans</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Supplier Dashboard</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Advertising</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Supplief Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Customer Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="link.html" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Report Abuse</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Submit a Dispute</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Policies & Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2 md:col-span-4 lg:col-span-1">
+                    <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+                    <p class="text-sm text-gray-400 mb-3">Get the latest wholesale trends and sourcing advice.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Your Email Address" class="bg-gray-800 border border-gray-700 text-white px-4 py-2 rounded focus:outline-none focus:border-secondary">
+                        <button type="submit" onclick="window.location.href='link.html'; return false;" class="bg-secondary hover:bg-blue-600 text-white px-4 py-2 rounded transition font-medium">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500 mb-4 md:mb-0">
+                    &copy; 2026 EnteBusiness.com. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm text-gray-500">
+                    <a href="link.html" class="hover:text-white transition">Terms of Use</a>
+                    <a href="link.html" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="link.html" class="hover:text-white transition">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Sticky Header Shadow on Scroll
+            const header = document.getElementById('main-header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('nav-shadow');
+                } else {
+                    header.classList.remove('nav-shadow');
+                }
+            });
+
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMenuBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuPanel = mobileMenu.querySelector('div');
+
+            function openMenu() {
+                mobileMenu.classList.remove('hidden');
+                // Trigger reflow
+                void mobileMenu.offsetWidth;
+                mobileMenu.classList.remove('opacity-0');
+                menuPanel.classList.remove('-translate-x-full');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            }
+
+            function closeMenu() {
+                mobileMenu.classList.add('opacity-0');
+                menuPanel.classList.add('-translate-x-full');
+                document.body.style.overflow = '';
+                
+                // Wait for transition to finish before hiding completely
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+
+            mobileMenuBtn.addEventListener('click', openMenu);
+            closeMenuBtn.addEventListener('click', closeMenu);
+            
+            // Close menu if clicking outside panel
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target === mobileMenu) {
+                    closeMenu();
+                }
+            });
+
+            // Location Picker Alert (Mock functionality)
+            document.getElementById('location-trigger').addEventListener('click', () => {
+                const newLocation = prompt('Enter your city or country:', 'United States');
+                if(newLocation) {
+                    const locText = document.querySelector('#location-trigger span.text-gray-800');
+                    locText.innerHTML = newLocation + ' <i class="fas fa-chevron-down ml-1 text-[8px] text-gray-400"></i>';
+                }
+            });
+        });
+    </script>
 </body>
 </html>
