@@ -3,23 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Supplier Portal | EnteBusiness Green Central</title>
+    <title>EnteBusiness | Supplier Central & Onboarding</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
                     },
                     colors: {
-                        primary: '#064e3b',
-                        secondary: '#10b981',
-                        accent: '#f59e0b',
-                        neutral: '#f8fafc',
-                        dark: '#022c22'
+                        primary: '#0f172a', /* Deep Slate */
+                        secondary: '#2563eb', /* Royal Blue */
+                        accent: '#f59e0b', /* Amber */
+                        lightbg: '#f8fafc'
                     }
                 }
             }
@@ -27,269 +26,321 @@
     </script>
     <style>
         html { scroll-behavior: smooth; }
-        body { -webkit-font-smoothing: antialiased; }
-        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(16, 185, 129, 0.1); }
-        .hero-gradient { background: radial-gradient(circle at top right, #065f46, #064e3b); }
-        .card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
-        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
-        .text-gradient { background: linear-gradient(to right, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .step-line::after { content: ''; position: absolute; left: 20px; top: 40px; bottom: -40px; width: 2px; background: #e2e8f0; }
-        .step-line:last-child::after { display: none; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .nav-shadow { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); }
+        .hero-gradient { background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; }
     </style>
 </head>
-<body class="bg-neutral text-slate-900 flex flex-col min-h-screen">
+<body class="bg-lightbg text-gray-800 flex flex-col min-h-screen">
 
-    <!-- Top Bar -->
-    <div class="bg-dark text-[11px] font-semibold text-emerald-400/80 py-2 hidden lg:block tracking-wider uppercase">
-        <div class="container mx-auto px-6 flex justify-between items-center">
-            <div class="flex space-x-6">
-                <span class="flex items-center gap-2"><i class="fas fa-phone-alt text-[10px]"></i> 1800-ENTE-BIZ (24/7 Support)</span>
-                <a href="index.html" class="hover:text-white transition-colors flex items-center gap-2"><i class="fas fa-shopping-cart text-[10px]"></i> Buyer Marketplace</a>
-            </div>
-            <div class="flex space-x-6">
-                <a href="link.html" class="hover:text-white transition-all">Market Insights</a>
-                <a href="link.html" class="hover:text-white transition-all">Global Logistics</a>
-                <span class="text-emerald-700">|</span>
-                <a href="link.html" class="text-white hover:text-secondary transition-all">Seller Login</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Professional Navigation -->
-    <header id="main-header" class="glass-nav sticky top-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <div class="flex items-center gap-8">
-                <a href="index.html" class="text-2xl font-extrabold text-primary tracking-tighter flex items-center">
+    <!-- Simplified Main Navigation for Business Landing -->
+    <header id="main-header" class="bg-white sticky top-0 z-50 nav-shadow transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 md:py-5 flex justify-between items-center">
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary tracking-tight">
                     Ente<span class="text-secondary">Business</span>
-                    <span class="ml-2 text-[10px] font-bold bg-secondary/10 text-secondary border border-secondary/20 px-2 py-0.5 rounded-full uppercase tracking-widest">Supplier</span>
                 </a>
-                <nav class="hidden lg:flex space-x-8 text-sm font-semibold text-slate-600">
-                    <a href="#features" class="hover:text-secondary transition-colors">Solutions</a>
-                    <a href="#how-it-works" class="hover:text-secondary transition-colors">Growth Track</a>
-                    <a href="#pricing" class="hover:text-secondary transition-colors">Pricing</a>
-                    <a href="#faq" class="hover:text-secondary transition-colors">Resources</a>
-                </nav>
+                <span class="hidden md:inline-block ml-3 px-3 py-1 bg-amber-100 text-amber-700 text-xs font-bold rounded-full uppercase tracking-wide">Supplier Portal</span>
             </div>
-            <div class="flex items-center gap-4">
-                <a href="link.html" class="hidden sm:block text-sm font-bold text-slate-700 hover:text-primary px-4 py-2">Sign In</a>
-                <a href="link.html" class="px-6 py-2.5 rounded-lg bg-primary text-white text-sm font-bold hover:bg-dark transition-all shadow-lg shadow-emerald-900/20 active:scale-95">Start Selling</a>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-4">
+                <a href="index.html" class="text-sm font-medium text-gray-600 hover:text-secondary hidden md:block">Back to Marketplace</a>
+                <a href="link.html" class="text-sm font-medium text-gray-600 hover:text-secondary">Sign In</a>
+                <a href="#pricing" class="bg-secondary text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition">
+                    Get a Callback
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- Modern Hero Section -->
-    <section class="hero-gradient relative overflow-hidden py-24 lg:py-32">
-        <div class="absolute inset-0 opacity-10">
-            <div class="absolute top-0 left-0 w-full h-full" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 30px 30px;"></div>
+    <!-- Hero Section -->
+    <section class="hero-gradient py-20 md:py-32 text-center px-4">
+        <div class="container mx-auto max-w-4xl">
+            <div class="inline-block mb-4 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold uppercase tracking-wider">
+                Open Only For Suppliers & Business Owners
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
+                Are you a Business Owner? <br class="hidden md:block">
+                <span class="text-accent">Onboard for a Great Future.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                Get exclusive access to thousands of B2B buyers daily. Showcase your products, receive qualified leads, and scale your operations with EnteBusiness.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <button onclick="document.getElementById('pricing').scrollIntoView();" class="w-full sm:w-auto px-8 py-4 bg-secondary text-white rounded-lg font-bold text-lg hover:bg-blue-700 transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                    See Pricing & Onboard
+                </button>
+                <button onclick="window.location.href='link.html'" class="w-full sm:w-auto px-8 py-4 bg-transparent border-2 border-white text-white rounded-lg font-bold text-lg hover:bg-white hover:text-primary transition shadow-lg">
+                    Talk to an Expert
+                </button>
+            </div>
         </div>
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="max-w-4xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-bold mb-6">
-                    <span class="relative flex h-2 w-2">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                    </span>
-                    JOIN 12,000+ KERALA EXPORTERS
+    </section>
+
+    <!-- Details & Specifications -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Platform Specifications & Benefits</h2>
+                <p class="text-lg text-gray-600">Why the best manufacturers and wholesalers choose EnteBusiness to grow their global footprint.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Spec 1 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-blue-100 text-secondary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-globe-asia"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Global Buyer Reach</h3>
+                    <p class="text-gray-600">Gain immediate visibility to verified buyers across 200+ regions actively looking for your product categories.</p>
                 </div>
-                <h1 class="text-5xl lg:text-7xl font-extrabold text-white mb-8 leading-[1.1] tracking-tight">
-                    Scale your business to the <span class="text-secondary">Global Frontier.</span>
-                </h1>
-                <p class="text-xl text-emerald-100/80 mb-10 max-w-2xl leading-relaxed">
-                    The all-in-one B2B ecosystem for Kerala's manufacturers and wholesalers. Connect with high-intent buyers, manage orders, and grow your brand globally.
+
+                <!-- Spec 2 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-amber-100 text-accent rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">0% Commission</h3>
+                    <p class="text-gray-600">Keep 100% of your profits. We charge zero commission on your leads and direct B2B sales negotiated on our platform.</p>
+                </div>
+
+                <!-- Spec 3 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-green-100 text-green-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Advanced Analytics</h3>
+                    <p class="text-gray-600">Understand market demand. Our dashboard provides actionable insights into profile visits, keyword searches, and buyer intents.</p>
+                </div>
+
+                <!-- Spec 4 -->
+                <div class="bg-gray-50 p-8 rounded-2xl border border-gray-100 hover:shadow-lg transition-shadow">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Verified Trust Badge</h3>
+                    <p class="text-gray-600">Build immediate trust with our rigorous verification process, placing you higher in search rankings than unverified peers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans (Up to 3 Cards) -->
+    <section id="pricing" class="py-20 bg-gray-50 border-t border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Choose the Right Plan for Your Business</h2>
+                <p class="text-lg text-gray-600">Transparent, subscription-based pricing to help you capture more B2B leads.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Plan 1: Basic -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col shadow-sm hover:shadow-md transition">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Starter Business</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-2xl font-bold text-gray-500">₹</span>
+                        <span class="text-4xl font-extrabold text-gray-900">600</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">Essential features to get your business listed online.</p>
+                    
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">List up to 20 Products / Services</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Standard Storefront</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Basic Support</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Basic SEO</span>
+                        </li>
+                        <li class="flex items-start text-gray-400">
+                            <i class="fas fa-times mt-1 mr-3"></i>
+                            <span>Verified Trust Badge</span>
+                        </li>
+                    </ul>
+                    <button onclick="window.location.href='link.html'" class="w-full py-3 px-4 border border-secondary text-secondary rounded-lg font-bold hover:bg-blue-50 transition">
+                        Contact Sales
+                    </button>
+                </div>
+
+                <!-- Plan 2: Pro (Highlighted) -->
+                <div class="bg-white rounded-2xl border-2 border-secondary p-8 flex flex-col shadow-xl relative transform md:-translate-y-4">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-secondary text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide shadow-sm">
+                        MOST POPULAR
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Pro Supplier</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-2xl font-bold text-gray-500">₹</span>
+                        <span class="text-4xl font-extrabold text-gray-900">1500</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">For growing businesses wanting higher visibility and leads.</p>
+                    
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-800 font-medium">List up to 50 Products / Services</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Premium Custom Storefront with subdomain</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Priority Ranking in Search</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-800 font-medium">Verified Trust Badge Included</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Premium support up to 24/7</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Add-on options available</span>
+                        </li>
+                    </ul>
+                    <button onclick="window.location.href='link.html'" class="w-full py-3 px-4 bg-secondary text-white rounded-lg font-bold hover:bg-blue-700 transition shadow-md">
+                        Contact Sales
+                    </button>
+                </div>
+
+                <!-- Plan 3: Enterprise -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-8 flex flex-col shadow-sm hover:shadow-md transition">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-2">Enterprise Global</h3>
+                    <div class="flex items-baseline gap-1 mb-6">
+                        <span class="text-2xl font-bold text-gray-500">₹</span>
+                        <span class="text-4xl font-extrabold text-gray-900">6999</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+                    <p class="text-gray-500 text-sm mb-6">Full-scale solutions for large manufacturers and top exporters.</p>
+                    
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Everything in Pro Plan</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Dedicated Account Manager</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Premium website with custom domain</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Premium Business webmail</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Golden verified seal</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Priority product / services listing in particular keyword</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check text-green-500 mt-1 mr-3"></i>
+                            <span class="text-gray-600">Custom ads campaign</span>
+                        </li>
+                    </ul>
+                    <button onclick="window.location.href='link.html'" class="w-full py-3 px-4 bg-gray-900 text-white rounded-lg font-bold hover:bg-gray-800 transition">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Matching index.html) -->
+    <footer class="bg-gray-900 text-gray-300 pt-16 pb-8 mt-auto">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-2 lg:col-span-1">
+                    <a href="index.html" class="text-2xl font-bold text-white tracking-tight mb-4 inline-block">
+                        Ente<span class="text-secondary">Business</span>
+                    </a>
+                    <p class="text-sm text-gray-400 mb-6">
+                        The leading global B2B marketplace. Connecting buyers and suppliers worldwide to make trade seamless.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-twitter"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="link.html" class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center hover:bg-secondary text-white transition"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">For Buyers</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="link.html" class="hover:text-white transition">Post Public Leads</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Request for Quotations</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Trade Assurance</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Find a Supplier Nearby</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">For Suppliers</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="ente-biz-landing.html" class="hover:text-white transition">Add on EnteBusiness</a></li>
+                        <li><a href="ente-biz-landing.html" class="hover:text-white transition">Membership Plans</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Supplier Dashboard</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Advertising</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Supplier Support</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Customer Services</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="link.html" class="hover:text-white transition">Help Center</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Report Abuse</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Submit a Dispute</a></li>
+                        <li><a href="link.html" class="hover:text-white transition">Policies & Rules</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-span-2 md:col-span-4 lg:col-span-1">
+                    <h4 class="text-white font-semibold mb-4">Newsletter</h4>
+                    <p class="text-sm text-gray-400 mb-3">Get the latest wholesale trends and sourcing advice.</p>
+                    <form class="flex flex-col gap-2">
+                        <input type="email" placeholder="Your Email Address" class="bg-gray-800 border border-gray-700 text-white px-4 py-2 rounded focus:outline-none focus:border-secondary">
+                        <button type="submit" onclick="window.location.href='link.html'; return false;" class="bg-secondary hover:bg-blue-600 text-white px-4 py-2 rounded transition font-medium">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-sm text-gray-500 mb-4 md:mb-0">
+                    &copy; 2026 EnteBusiness.com. All rights reserved.
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <div class="flex-1 max-w-md relative">
-                        <input type="email" placeholder="Enter business email" class="w-full px-6 py-4 rounded-xl focus:outline-none focus:ring-4 focus:ring-secondary/20 bg-white shadow-xl text-slate-800">
-                    </div>
-                    <button onclick="window.location.href='link.html'" class="bg-secondary text-white px-10 py-4 rounded-xl font-bold hover:bg-emerald-400 transition-all shadow-xl shadow-emerald-900/20 text-lg">
-                        Get Started Free
-                    </button>
+                <div class="flex space-x-6 text-sm text-gray-500">
+                    <a href="link.html" class="hover:text-white transition">Terms of Use</a>
+                    <a href="link.html" class="hover:text-white transition">Privacy Policy</a>
+                    <a href="link.html" class="hover:text-white transition">Cookie Settings</a>
                 </div>
-                <div class="mt-8 flex items-center gap-6 text-emerald-200/60 text-sm">
-                    <span class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> No Setup Fee</span>
-                    <span class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> Verified Badging</span>
-                    <span class="flex items-center gap-2"><i class="fas fa-check-circle text-secondary"></i> 24/7 Account Manager</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trusted By -->
-    <section class="py-10 bg-white border-b border-slate-100">
-        <div class="container mx-auto px-6">
-            <p class="text-center text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-8">Empowering Leading Kerala Brands</p>
-            <div class="flex flex-wrap justify-center items-center gap-12 opacity-40 grayscale">
-                <span class="text-2xl font-black italic">KERALA-AGRO</span>
-                <span class="text-2xl font-black italic">SPICE-CORP</span>
-                <span class="text-2xl font-black italic">GREEN-CO</span>
-                <span class="text-2xl font-black italic">BIZ-NEST</span>
-                <span class="text-2xl font-black italic">SEA-FOODS</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Value Proposition -->
-    <section id="features" class="py-24 bg-neutral">
-        <div class="container mx-auto px-6">
-            <div class="max-w-3xl mx-auto text-center mb-20">
-                <h2 class="text-3xl md:text-5xl font-extrabold text-primary mb-6 italic">Engineered for Growth</h2>
-                <p class="text-lg text-slate-500">We provide the infrastructure, you provide the quality. Together, we build a global legacy for Kerala's commerce.</p>
-            </div>
-            <div class="grid lg:grid-cols-3 gap-8">
-                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 card-hover">
-                    <div class="w-16 h-16 bg-emerald-50 text-secondary rounded-2xl flex items-center justify-center text-3xl mb-8">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-primary mb-4">Hyper-Visibility</h3>
-                    <p class="text-slate-600 leading-relaxed mb-6">Our AI-driven search engine ensures your products are seen by the right procurement officers at the right time.</p>
-                    <a href="link.html" class="text-secondary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Explore Visibility Tools <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 card-hover">
-                    <div class="w-16 h-16 bg-emerald-50 text-secondary rounded-2xl flex items-center justify-center text-3xl mb-8">
-                        <i class="fas fa-shield-check"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-primary mb-4">Verified Trust</h3>
-                    <p class="text-slate-600 leading-relaxed mb-6">Gain the Gold-Verified badge after our physical audit, boosting your credibility with international enterprises.</p>
-                    <a href="link.html" class="text-secondary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Verification Process <i class="fas fa-arrow-right"></i></a>
-                </div>
-                <div class="bg-white p-10 rounded-[2rem] border border-slate-100 card-hover">
-                    <div class="w-16 h-16 bg-emerald-50 text-secondary rounded-2xl flex items-center justify-center text-3xl mb-8">
-                        <i class="fas fa-chart-pie-simple"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-primary mb-4">Market Intelligence</h3>
-                    <p class="text-slate-600 leading-relaxed mb-6">Access real-time pricing trends and demand heatmaps across 40+ categories to stay ahead of competitors.</p>
-                    <a href="link.html" class="text-secondary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">View Data Sample <i class="fas fa-arrow-right"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="py-24 bg-primary relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-96 h-96 bg-secondary/10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
-        <div class="container mx-auto px-6 relative z-10">
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
-                <div>
-                    <div class="text-5xl font-black text-white mb-2">₹840Cr+</div>
-                    <div class="text-emerald-400 font-bold uppercase tracking-tighter text-sm">Trade Volume Managed</div>
-                </div>
-                <div>
-                    <div class="text-5xl font-black text-white mb-2">62k+</div>
-                    <div class="text-emerald-400 font-bold uppercase tracking-tighter text-sm">Verified Buyers</div>
-                </div>
-                <div>
-                    <div class="text-5xl font-black text-white mb-2">190+</div>
-                    <div class="text-emerald-400 font-bold uppercase tracking-tighter text-sm">Countries Reached</div>
-                </div>
-                <div>
-                    <div class="text-5xl font-black text-white mb-2">98%</div>
-                    <div class="text-emerald-400 font-bold uppercase tracking-tighter text-sm">Supplier Retention</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Timeline/Process -->
-    <section id="how-it-works" class="py-24 bg-white">
-        <div class="container mx-auto px-6">
-            <div class="flex flex-col lg:flex-row gap-16 items-center">
-                <div class="lg:w-1/2 relative">
-                    <div class="absolute -inset-4 bg-emerald-100/50 rounded-[3rem] -rotate-2"></div>
-                    <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1200&q=80" alt="Digital Business" class="relative rounded-[2.5rem] shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
-                    <div class="absolute bottom-8 right-8 bg-white p-6 rounded-2xl shadow-xl flex items-center gap-4 border border-slate-100">
-                        <div class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center text-secondary font-black text-xl">10x</div>
-                        <div>
-                            <p class="text-xs font-bold text-slate-400 uppercase">Average Growth</p>
-                            <p class="text-sm font-bold text-primary">In first 12 months</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:w-1/2">
-                    <span class="text-secondary font-bold text-sm tracking-widest uppercase mb-4 block">Your Growth Roadmap</span>
-                    <h2 class="text-4xl font-extrabold text-primary mb-12">Success in 3 Simple Milestones</h2>
-                    <div class="space-y-12">
-                        <div class="relative step-line pl-14">
-                            <div class="absolute left-0 top-0 w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold z-10">1</div>
-                            <h4 class="text-xl font-bold text-primary mb-2">Global Store Deployment</h4>
-                            <p class="text-slate-600">List your products with our AI-optimizer that translates descriptions into 12 major world languages automatically.</p>
-                        </div>
-                        <div class="relative step-line pl-14">
-                            <div class="absolute left-0 top-0 w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold z-10">2</div>
-                            <h4 class="text-xl font-bold text-primary mb-2">Lead Intelligence Hub</h4>
-                            <p class="text-slate-600">Filter high-quality RFQs from bulk inquiries. Get direct WhatsApp notifications for urgent international tenders.</p>
-                        </div>
-                        <div class="relative step-line pl-14">
-                            <div class="absolute left-0 top-0 w-10 h-10 rounded-xl bg-primary text-white flex items-center justify-center font-bold z-10">3</div>
-                            <h4 class="text-xl font-bold text-primary mb-2">Trade Assurance Closing</h4>
-                            <p class="text-slate-600">Secure your payments with our Escrow service. Ship confidently knowing your revenue is protected.</p>
-                        </div>
-                    </div>
-                    <button onclick="window.location.href='link.html'" class="mt-12 group px-8 py-4 bg-primary text-white rounded-xl font-bold hover:bg-dark transition-all flex items-center gap-3">
-                        Begin Registration <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Final CTA -->
-    <section class="py-24 bg-neutral">
-        <div class="container mx-auto px-6 text-center">
-            <div class="max-w-4xl mx-auto bg-white border border-slate-200 p-12 lg:p-20 rounded-[3rem] shadow-sm relative overflow-hidden">
-                <div class="absolute -top-12 -left-12 w-48 h-48 bg-emerald-50 rounded-full blur-3xl opacity-60"></div>
-                <h2 class="text-4xl lg:text-5xl font-extrabold text-primary mb-8 relative z-10">Ready to be Kerala's next <br><span class="text-secondary">Export Giant?</span></h2>
-                <p class="text-lg text-slate-500 mb-10 max-w-2xl mx-auto relative z-10">Join the elite circle of Kerala manufacturers today. Our onboarding specialists are ready to guide you through your first international order.</p>
-                <div class="flex flex-wrap justify-center gap-4 relative z-10">
-                    <button onclick="window.location.href='link.html'" class="px-10 py-4 bg-secondary text-white rounded-xl font-bold hover:bg-emerald-600 transition shadow-lg">Create Professional Profile</button>
-                    <button onclick="window.location.href='link.html'" class="px-10 py-4 bg-primary/5 text-primary border border-primary/10 rounded-xl font-bold hover:bg-primary/10 transition">Talk to a Consultant</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Minimalist Footer -->
-    <footer class="bg-white border-t border-slate-100 pt-20 pb-10">
-        <div class="container mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-5 gap-12 mb-16">
-                <div class="col-span-2">
-                    <a href="index.html" class="text-2xl font-black text-primary mb-6 block">EnteBusiness</a>
-                    <p class="text-slate-500 text-sm max-w-xs leading-relaxed">The premier digital gateway for Kerala's B2B ecosystem. Bridging the gap between local quality and global demand.</p>
-                </div>
-                <div>
-                    <h5 class="font-bold text-primary mb-6">Solutions</h5>
-                    <ul class="space-y-4 text-sm text-slate-500">
-                        <li><a href="link.html" class="hover:text-secondary">Export Services</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">Logistics API</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">Trade Finance</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="font-bold text-primary mb-6">Resources</h5>
-                    <ul class="space-y-4 text-sm text-slate-500">
-                        <li><a href="link.html" class="hover:text-secondary">Seller Guide</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">Webinars</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">API Docs</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h5 class="font-bold text-primary mb-6">Support</h5>
-                    <ul class="space-y-4 text-sm text-slate-500">
-                        <li><a href="link.html" class="hover:text-secondary">Help Center</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">Policy</a></li>
-                        <li><a href="link.html" class="hover:text-secondary">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="pt-10 border-t border-slate-50 flex flex-col md:row justify-between items-center gap-6">
-                <div class="flex space-x-6 text-slate-400">
-                    <a href="link.html" class="hover:text-primary transition-colors"><i class="fab fa-linkedin"></i></a>
-                    <a href="link.html" class="hover:text-primary transition-colors"><i class="fab fa-twitter"></i></a>
-                    <a href="link.html" class="hover:text-primary transition-colors"><i class="fab fa-facebook"></i></a>
-                </div>
-                <p class="text-slate-400 text-xs font-medium">&copy; 2024 EnteBusiness Digital Systems. All rights reserved.</p>
             </div>
         </div>
     </footer>
-
 </body>
 </html>
